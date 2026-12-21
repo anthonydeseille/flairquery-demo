@@ -14,3 +14,5 @@ patches:
       - op: replace
         path: /metadata/name
         value: fq-collector-cadvisor-fq-dev
+components:
+  - flairquery-sizing

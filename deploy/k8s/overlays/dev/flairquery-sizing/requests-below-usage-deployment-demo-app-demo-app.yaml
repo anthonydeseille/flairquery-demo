@@ -1,0 +1,15 @@
+# FlairQuery phase 6: REQUESTS_BELOW_USAGE (requests-below-usage-deployment-demo-app-demo-app)
+# demo-app/demo-app: requests cpu 25m -> 650m, memory 64Mi -> 512Mi
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "demo-app"
+spec:
+  template:
+    spec:
+      containers:
+        - name: "demo-app"
+          resources:
+            requests:
+              cpu: "650m"
+              memory: "512Mi"
