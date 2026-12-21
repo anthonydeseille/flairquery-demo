@@ -1,0 +1,8 @@
+# FlairQuery: sizing patches proven together by a replay, in this order. Keep or remove them together.
+apiVersion: "kustomize.config.k8s.io/v1alpha1"
+kind: "Component"
+patches:
+  - path: "pool-exceeds-connections-postgres-deployment-postgres.yaml"
+    target:
+      kind: "Deployment"
+      name: "demo-app"

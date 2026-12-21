@@ -1,0 +1,14 @@
+# FlairQuery phase 6: POOL_EXCEEDS_CONNECTIONS (pool-exceeds-connections-postgres-deployment-postgres)
+# demo-app: HIKARI_MAX_POOL 20 -> 10 (connections per replica)
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "demo-app"
+spec:
+  template:
+    spec:
+      containers:
+        - name: "demo-app"
+          env:
+            - name: "HIKARI_MAX_POOL"
+              value: "10"
