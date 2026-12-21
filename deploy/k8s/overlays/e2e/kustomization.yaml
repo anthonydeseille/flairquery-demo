@@ -1,0 +1,61 @@
+# fq-e2e: ephemeral (created and deleted by make e2e). No PVC: data lives in an emptyDir.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: fq-e2e
+resources:
+  - namespace.yaml
+  - ../../base
+patches:
+  # cluster-scoped: one binding per namespace, else deploying another namespace would take this one over
+  - target:
+      kind: ClusterRoleBinding
+      name: fq-collector-cadvisor
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: fq-collector-cadvisor-fq-e2e
+  - target:
+      kind: PersistentVolumeClaim
+      name: postgres-data
+    patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: postgres-data
+  - target:
+      kind: Deployment
+      name: postgres
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/volumes/0
+        value:
+          name: data
+          emptyDir:
+            sizeLimit: 3Gi
+  - target:
+      kind: PersistentVolumeClaim
+      name: fq-store-data
+    patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: fq-store-data
+  - target:
+      kind: Deployment
+      name: fq-store
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/volumes/0
+        value:
+          name: data
+          emptyDir:
+            sizeLimit: 1Gi
+  - target:
+      kind: Deployment
+      name: fq-collector
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env/7/value
+        value: "10"

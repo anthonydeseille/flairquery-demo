@@ -11,6 +11,9 @@ Each pull request carries:
   fewer SQL statements and less SQL time per request (plans before / after for an index);
 - a regression test, proven to fail on the current code and to pass with the fix (the CI below runs it).
 
+Sizing pull requests change the Kubernetes manifests (`deploy/k8s`) instead: their proof is a replay of the
+manifests on a kind cluster, before / after, under the same load.
+
 Please do not open issues or pull requests here: use the [FlairQuery repository](https://github.com/anthonydeseille/flairquery).
 
-Content: FlairQuery `demo-app/` at commit `65cdcc5`. Licensed under the Apache License 2.0, like FlairQuery.
+Content: FlairQuery `demo-app/`, `deploy/k8s/` and `deploy/postgres/` at commit `4ac17a0`. Licensed under the Apache License 2.0, like FlairQuery.
