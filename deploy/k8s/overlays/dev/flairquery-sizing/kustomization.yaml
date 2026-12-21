@@ -1,0 +1,24 @@
+# FlairQuery: sizing patches proven together by a replay, in this order. Keep or remove them together.
+apiVersion: "kustomize.config.k8s.io/v1alpha1"
+kind: "Component"
+patches:
+  - path: "cpu-throttled-deployment-demo-app-demo-app.yaml"
+    target:
+      kind: "Deployment"
+      name: "demo-app"
+  - path: "cpu-throttled-deployment-postgres-postgres.yaml"
+    target:
+      kind: "Deployment"
+      name: "postgres"
+  - path: "jvm-heap-too-large-deployment-demo-app-demo-app.yaml"
+    target:
+      kind: "Deployment"
+      name: "demo-app"
+  - path: "work-mem-spills-postgres-deployment-postgres.yaml"
+    target:
+      kind: "Deployment"
+      name: "postgres"
+  - path: "requests-below-usage-deployment-demo-app-demo-app.yaml"
+    target:
+      kind: "Deployment"
+      name: "demo-app"

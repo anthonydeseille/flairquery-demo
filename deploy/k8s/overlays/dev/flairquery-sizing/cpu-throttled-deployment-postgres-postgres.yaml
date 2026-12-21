@@ -1,0 +1,14 @@
+# FlairQuery phase 6: CPU_THROTTLED (cpu-throttled-deployment-postgres-postgres)
+# postgres/postgres: limits cpu 1 -> 2
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "postgres"
+spec:
+  template:
+    spec:
+      containers:
+        - name: "postgres"
+          resources:
+            limits:
+              cpu: "2"

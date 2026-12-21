@@ -1,0 +1,16 @@
+# FlairQuery phase 6: WORK_MEM_SPILLS (work-mem-spills-postgres-deployment-postgres)
+# postgres: PostgreSQL work_mem=32MB
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "postgres"
+spec:
+  template:
+    spec:
+      containers:
+        - name: "postgres"
+          args:
+            - "-c"
+            - "config_file=/etc/postgresql/postgresql.conf"
+            - "-c"
+            - "work_mem=32MB"

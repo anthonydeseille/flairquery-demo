@@ -1,0 +1,14 @@
+# FlairQuery phase 6: JVM_HEAP_TOO_LARGE (jvm-heap-too-large-deployment-demo-app-demo-app)
+# demo-app: JAVA_TOOL_OPTIONS -XX:MaxRAMPercentage=55
+apiVersion: "apps/v1"
+kind: "Deployment"
+metadata:
+  name: "demo-app"
+spec:
+  template:
+    spec:
+      containers:
+        - name: "demo-app"
+          env:
+            - name: "JAVA_TOOL_OPTIONS"
+              value: "-javaagent:/fq/agent.jar -XX:MaxRAMPercentage=55"
